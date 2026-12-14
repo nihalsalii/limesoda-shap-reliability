@@ -1,0 +1,12 @@
+{"dataset": "CV.98", "target": "Clay_target", "n_samples": 98, "n_features": 2151, "r2_tabpfn": 0.9607526041763363, "seconds": 951.8777372837067}
+{"dataset": "MG.44", "target": "SOC_target", "n_samples": 44, "n_features": 351, "r2_tabpfn": 0.24793037554198583, "seconds": 305.3930881023407}
+{"dataset": "NRW.115", "target": "pH_target", "n_samples": 115, "n_features": 1686, "r2_tabpfn": 0.864681629713609, "seconds": 1194.3607177734375}
+{"dataset": "NRW.42", "target": "Clay_target", "n_samples": 42, "n_features": 1686, "r2_tabpfn": 0.42614071323191427, "seconds": 783.3651828765869}
+{"dataset": "O.32", "target": "SOC_target", "n_samples": 32, "n_features": 1637, "r2_tabpfn": 0.004964109957826257, "seconds": 741.4907195568085}
+{"dataset": "RP.62", "target": "pH_target", "n_samples": 62, "n_features": 1401, "r2_tabpfn": 0.0008404349227707497, "seconds": 933.3644328117371}
+{"dataset": "SA.112", "target": "Clay_target", "n_samples": 112, "n_features": 1401, "r2_tabpfn": 0.26783015778415753, "seconds": 1249.7192833423615}
+{"dataset": "SC.93", "target": "Clay_target", "n_samples": 93, "n_features": 2146, "r2_tabpfn": 0.30473509485116346, "seconds": 951.8880257606506}
+{"dataset": "SP.231", "target": "pH_target", "n_samples": 231, "n_features": 271, "r2_tabpfn": 0.8020796325323742, "seconds": 592.137307882309}
+{"dataset": "SSP.460", "target": "pH_target", "n_samples": 460, "n_features": 830, "r2_tabpfn": 0.32520597102372173, "seconds": 2832.455174446106}
+{"dataset": "SSP.58", "target": "pH_target", "n_samples": 58, "n_features": 351, "r2_tabpfn": 0.4865105093657829, "seconds": 203.97830057144165}
+{"dataset": "UL.120", "target": "Clay_target", "n_samples": 120, "n_features": 2081, "r2_tabpfn": 0.6654280763356908, "seconds": 591.8076066970825}

@@ -1,0 +1,97 @@
+=== 3.1 Predictive performance (raw: means over 10 repetitions)
+r2_cat median=0.35 range=-0.32..0.88
+r2_cnn median=0.13 range=-0.67..0.85
+mean SD across repetitions {'r2_cat': 0.04, 'r2_cnn': 0.072}
+CatBoost - CNN n=42 median=0.056 V=238 p=0.0068 r=0.41 positive=27 | |diff| < 0.10: 21
+by property {'r2_cat': {'Clay': 0.48, 'SOC': 0.35, 'pH': 0.31}, 'r2_cnn': {'Clay': 0.31, 'SOC': 0.34, 'pH': 0.02}}
+snv CatBoost vs raw (rep 0) n=42 median=0.141 V=81 p=3.9e-07 r=0.71 positive=34 | CNN n=42 median=0.024 V=318 p=0.097 r=0.26 positive=24
+sg1 CatBoost vs raw (rep 0) n=42 median=0.192 V=6 p=6.4e-12 r=0.86 positive=40 | CNN n=42 median=0.003 V=388 p=0.43 r=0.12 positive=21
+TabPFN median=0.56 range=-0.03..0.97
+TabPFN - CatBoost n=42 median=0.254 V=1 p=9.1e-13 r=0.87 positive=41 | TabPFN - CNN n=42 median=0.283 V=1 p=9.1e-13 r=0.87 positive=41
+
+=== 3.2 RQ1 spectral scale
+band stability mean=0.33 median=0.31 range=0.21..0.54
+zero-importance share mean=0.54 {'MIR': 0.67, 'vis-NIR': 0.47}
+band stability, used bands only: mean=0.00 median=-0.08
+ 10 units: S mean=0.51 random mean=0.41 S>band in 42 tasks | gain n=42 median=0.103 V=13 p=4e-11 r=0.85 positive=38
+ 20 units: S mean=0.60 random mean=0.45 S>band in 42 tasks | gain n=42 median=0.158 V=11 p=2.5e-11 r=0.85 positive=38
+ 50 units: S mean=0.72 random mean=0.50 S>band in 42 tasks | gain n=42 median=0.244 V=10 p=2e-11 r=0.85 positive=39
+100 units: S mean=0.79 random mean=0.54 S>band in 42 tasks | gain n=42 median=0.287 V=11 p=2.5e-11 r=0.85 positive=40
+200 units: S mean=0.84 random mean=0.60 S>band in 42 tasks | gain n=42 median=0.253 V=21 p=2e-10 r=0.83 positive=38
+gain100 dataset level n=15 median=0.305 V=0 p=6.1e-05 r=0.88 positive=15
+gain100 > 0 in 0.943 of task-repetitions; in every repetition for 38 tasks
+mean SD across repetitions {'raw_stability': 0.025, 'stab_100': 0.033, 'gain_100': 0.039}
+smallest width with S >= 0.7: {'50': 24, '100': 10, '20': 4, 'not reached': 2, '200': 2} | tasks whose width varies across repetitions: 32
+smallest width with S >= 0.8: {'100': 17, '200': 12, 'not reached': 9, '50': 4} | tasks whose width varies across repetitions: 36
+snv band median=0.34 (raw rep0 0.31) | band vs raw n=42 median=0.019 V=194 p=0.00093 r=0.50 positive=30 | S100 median=0.84 | gain100 n=42 median=0.270 V=1 p=9.1e-13 r=0.87 positive=41 | gain change vs raw n=42 median=0.014 V=379 p=0.37 r=0.14 positive=24
+sg1 band median=0.38 (raw rep0 0.31) | band vs raw n=42 median=0.035 V=184 p=0.00056 r=0.52 positive=30 | S100 median=0.81 | gain100 n=42 median=0.215 V=7 p=8.6e-12 r=0.86 positive=39 | gain change vs raw n=42 median=-0.053 V=227 p=0.0043 r=0.43 positive=14
+
+=== 3.3 RQ2 drivers
+lratio: band rho=0.64 p=4.2e-06 | region100 rho=0.53 p=0.00029
+lp: band rho=-0.48 p=0.0012 | region100 rho=0.05 p=0.76
+ln: band rho=0.25 p=0.1 | region100 rho=0.68 p=6.2e-07
+zero_frac: band rho=-0.60 p=2.4e-05 | region100 rho=-0.23 p=0.14
+r2_cat: band rho=0.25 p=0.12 | region100 rho=0.13 p=0.42
+bands vs unused share rho=0.85 p=9e-13
+dataset level lratio rho=0.61 p=0.015
+dataset level lp rho=-0.55 p=0.033
+dataset level ln rho=0.21 p=0.45
+dataset level zero_frac rho=-0.62 p=0.013
+dataset level r2_cat rho=0.22 p=0.43
+mixed (dataset intercept) raw_stability ~ lratio | Intercept=0.487(p=1.1e-44) lratio=0.136(p=2.3e-06)
+mixed (dataset intercept) raw_stability ~ lp + ln | Intercept=0.743(p=3.1e-07) lp=-0.184(p=1e-06) ln=0.081(p=0.043)
+mixed (dataset intercept) raw_stability ~ lp + ln + r2_cat | Intercept=0.840(p=7.2e-16) lp=-0.210(p=1.2e-14) ln=0.059(p=0.037) r2_cat=0.081(p=0.0028)
+mixed (dataset intercept) stab_100 ~ lp + ln | Intercept=0.567(p=0.0001) lp=-0.009(p=0.81) ln=0.130(p=0.0012)
+mixed (dataset intercept) stab_100 ~ lp + ln + r2_cat | Intercept=0.609(p=7.2e-05) lp=-0.020(p=0.62) ln=0.121(p=0.0037) r2_cat=0.034(p=0.34)
+MIR band vs R2 rho=0.77 p=0.00069 | band vs samples rho=0.62 p=0.013
+vis-NIR band vs R2 rho=0.13 p=0.53 | band vs samples rho=0.03 p=0.89
+OSSL medians by n: {'raw_stability': {50: 0.32, 100: 0.36, 200: 0.33, 500: 0.33}, 'stab_100': {50: 0.76, 100: 0.81, 200: 0.85, 500: 0.88}, 'r2_cat': {50: 0.31, 100: 0.49, 200: 0.58, 500: 0.66}}
+OSSL mixed raw_stability ~ ln | Intercept=0.317(p=8.1e-33) ln=0.008(p=0.5)
+OSSL mixed stab_100 ~ ln | Intercept=0.585(p=3.6e-58) ln=0.108(p=5.1e-11)
+OSSL mixed r2_cat ~ ln | Intercept=-0.046(p=0.74) ln=0.239(p=3e-05)
+OSSL mixed raw_stability ~ ln + r2_cat | Intercept=0.317(p=1.8e-32) ln=0.008(p=0.53) r2_cat=-0.001(p=0.98)
+OSSL 500 - 50 raw_stability n=16 median=0.017 V=40 p=0.16 r=0.36 positive=12
+OSSL 500 - 50 stab_100 n=16 median=0.109 V=5 p=0.00031 r=0.81 positive=14
+OSSL 500 - 50 r2_cat n=16 median=0.251 V=10 p=0.0013 r=0.75 positive=15
+
+R2 >= 0.2 subset: 17 tasks, 10 datasets {'Clay': 9, 'SOC': 7, 'pH': 1}
+subset gain100 n=17 median=0.303 V=1 p=3.1e-05 r=0.87 positive=16 | band vs R2 rho=0.13 p=0.63 | band vs bands rho=-0.30 p=0.25
+subset mixed band Intercept=0.543(p=0.00047) lp=-0.133(p=0.0023) ln=0.108(p=0.0024) | region Intercept=0.403(p=0.017) lp=0.058(p=0.21) ln=0.108(p=0.0016)
+subset agreement median=0.42 CatBoost seed - A n=17 median=0.253 V=1 p=3.1e-05 r=0.87 positive=16 | CNN seed - A n=17 median=0.317 V=1 p=3.1e-05 r=0.87 positive=16
+subset enrichment median=1.31 n=34 median=0.310 V=82 p=9.7e-05 r=0.63 positive=25
+
+=== 3.4 RQ3 agreement
+ceiling_cat median=0.99 mean=0.98 range=0.92..1.00
+ceiling_cnn median=0.98 mean=0.97 range=0.82..1.00
+cat_seed median=0.73 mean=0.71 range=0.29..0.88
+cnn_seed median=0.65 mean=0.64 range=0.23..0.98
+cross median=0.35 mean=0.33 range=-0.13..0.75
+A < 0.5 in 36 tasks; mean SD across repetitions 0.16
+CatBoost seed - A n=42 median=0.394 V=1 p=9.1e-13 r=0.87 positive=41 | CNN seed - A n=42 median=0.307 V=12 p=3.2e-11 r=0.85 positive=39 | CatBoost seed - CNN seed n=42 median=0.083 V=307 p=0.072 r=0.28 positive=25
+dataset level n=15 median=0.370 V=0 p=6.1e-05 r=0.88 positive=15 | n=15 median=0.311 V=0 p=6.1e-05 r=0.88 positive=15
+by domain {'MIR': 0.32, 'vis-NIR': 0.33}
+OSSL {'ceiling_cat': 0.98, 'ceiling_cnn': 0.97, 'cat_seed_consistency': 0.78, 'cnn_seed_consistency': 0.87, 'cross2': 0.3}
+OSSL seed - A n=64 median=0.462 V=1 p=3.7e-12 r=0.87 positive=63 | n=64 median=0.508 V=32 p=1.6e-11 r=0.84 positive=60
+snv A (first two repetitions) median=0.29 (raw 0.30) | vs raw n=42 median=-0.032 V=362 p=0.27 r=0.17 positive=18 | A < 0.5 in 38
+sg1 A (first two repetitions) median=0.10 (raw 0.30) | vs raw n=42 median=-0.109 V=220 p=0.0032 r=0.45 positive=13 | A < 0.5 in 40
+raw A (first two repetitions) < 0.5 in 34 tasks
+TabPFN subset R2 median 0.57
+agree_cat_cnn median=0.37 range=-0.15..0.67
+agree_cat_tabpfn median=0.45 range=0.13..0.69
+agree_cnn_tabpfn median=0.42 range=0.14..0.67
+ceiling_cat_reduced median=0.93 range=0.81..0.99
+ceiling_cnn_reduced median=0.94 range=0.83..0.99
+TabPFN pairs vs CatBoost-CNN: n=15 median=0.124 V=38 p=0.23 r=0.32 positive=8 | n=15 median=0.226 V=39 p=0.25 r=0.31 positive=10
+ceiling - agree_cat_cnn n=15 median=0.470 V=0 p=6.1e-05 r=0.88 positive=15
+ceiling - agree_cat_tabpfn n=15 median=0.492 V=0 p=6.1e-05 r=0.88 positive=15
+ceiling - agree_cnn_tabpfn n=15 median=0.483 V=0 p=6.1e-05 r=0.88 positive=15
+all three pairs > 0.5 in 2 tasks
+agreement with TabPFN vs its R2: rho=-0.14 p=0.62 | rho=0.21 p=0.46
+
+=== 3.5 RQ4 physical alignment
+LimeSoDa E median=1.17 IQR=0.95-1.54 E>1 share=0.70 n=84 median=0.175 V=737 p=3e-06 r=0.51 positive=59
+OSSL E median=1.27 IQR=1.00-1.57 E>1 share=0.75 n=128 median=0.273 V=1379 p=6.3e-11 r=0.58 positive=96
+LimeSoDa E by property and model {('Clay', '1D-CNN'): 1.22, ('Clay', 'CatBoost'): 1.33, ('SOC', '1D-CNN'): 1.31, ('SOC', 'CatBoost'): 1.52, ('pH', '1D-CNN'): 1.1, ('pH', 'CatBoost'): 1.05}
+CatBoost - CNN n=106 median=0.160 V=1353 p=3e-06 r=0.45 positive=72
+E vs R2: CatBoost rho=0.19 p=0.23 | CNN rho=0.18 p=0.25
+OSSL E median by n {('1D-CNN', 50): 1.02, ('1D-CNN', 100): 1.2, ('1D-CNN', 200): 1.24, ('1D-CNN', 500): 1.34, ('CatBoost', 50): 1.12, ('CatBoost', 100): 1.33, ('CatBoost', 200): 1.35, ('CatBoost', 500): 1.55}

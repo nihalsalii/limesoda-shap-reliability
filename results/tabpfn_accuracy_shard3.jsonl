@@ -1,0 +1,6 @@
+{"dataset": "H.138", "target": "SOC_target", "n_samples": 138, "n_features": 2489, "r2_tabpfn": 0.8177837780070796, "seconds": 1155.159559726715}
+{"dataset": "MG.44", "target": "pH_target", "n_samples": 44, "n_features": 351, "r2_tabpfn": 0.4216314744750287, "seconds": 317.5127258300781}
+{"dataset": "NRW.115", "target": "Clay_target", "n_samples": 115, "n_features": 1686, "r2_tabpfn": 0.9741383153175512, "seconds": 1239.5169548988342}
+{"dataset": "NRW.62", "target": "SOC_target", "n_samples": 62, "n_features": 1686, "r2_tabpfn": 0.765263834080399, "seconds": 918.6947023868561}
+{"dataset": "O.32", "target": "pH_target", "n_samples": 32, "n_features": 1637, "r2_tabpfn": 0.12493494693427976, "seconds": 698.5704226493835}
+{"dataset": "RP.62", "target": "Clay_target", "n_samples": 62, "n_features": 1401, "r2_tabpfn": 0.6927830671618815, "seconds": 943.4428808689117}

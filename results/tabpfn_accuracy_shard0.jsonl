@@ -1,0 +1,15 @@
+{"dataset": "CV.98", "target": "SOC_target", "n_samples": 98, "n_features": 2151, "r2_tabpfn": 0.685074136835222, "seconds": 949.9427783489227}
+{"dataset": "H.138", "target": "pH_target", "n_samples": 138, "n_features": 2489, "r2_tabpfn": 0.6679952637211796, "seconds": 1231.659729719162}
+{"dataset": "MG.44", "target": "Clay_target", "n_samples": 44, "n_features": 351, "r2_tabpfn": 0.7831624033922242, "seconds": 372.87541484832764}
+{"dataset": "NRW.42", "target": "SOC_target", "n_samples": 42, "n_features": 1686, "r2_tabpfn": 0.6641572432156078, "seconds": 760.6907722949982}
+{"dataset": "NRW.62", "target": "pH_target", "n_samples": 62, "n_features": 1686, "r2_tabpfn": 0.8722509404171361, "seconds": 1008.6989715099335}
+{"dataset": "O.32", "target": "Clay_target", "n_samples": 32, "n_features": 1637, "r2_tabpfn": 0.48960577190311105, "seconds": 718.286484003067}
+{"dataset": "RP.62", "target": "SOC_target", "n_samples": 62, "n_features": 1401, "r2_tabpfn": 0.4904428118375067, "seconds": 1008.5780432224274}
+{"dataset": "SA.112", "target": "SOC_target", "n_samples": 112, "n_features": 1401, "r2_tabpfn": 0.3583448254299474, "seconds": 1006.4034075737}
+{"dataset": "SC.93", "target": "SOC_target", "n_samples": 93, "n_features": 2146, "r2_tabpfn": 0.23535216976090856, "seconds": 864.7562098503113}
+{"dataset": "SL.125", "target": "pH_target", "n_samples": 125, "n_features": 2081, "r2_tabpfn": 0.6473536042159842, "seconds": 901.8207683563232}
+{"dataset": "SP.231", "target": "Clay_target", "n_samples": 231, "n_features": 271, "r2_tabpfn": 0.5654685649811532, "seconds": 628.0313651561737}
+{"dataset": "SSP.460", "target": "Clay_target", "n_samples": 460, "n_features": 830, "r2_tabpfn": 0.9261314714917454, "seconds": 2218.797404050827}
+{"dataset": "SSP.58", "target": "Clay_target", "n_samples": 58, "n_features": 351, "r2_tabpfn": 0.13154569457668475, "seconds": 139.9735987186432}
+{"dataset": "SSP.460", "target": "SOC_target", "n_samples": 460, "n_features": 830, "r2_tabpfn": 0.45595155252357444, "seconds": 1297.3447737693787}
+{"dataset": "UL.120", "target": "pH_target", "n_samples": 120, "n_features": 2081, "r2_tabpfn": 0.46381467013267097, "seconds": 343.2989866733551}
