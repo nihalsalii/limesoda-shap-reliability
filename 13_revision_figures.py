@@ -160,7 +160,7 @@ a, o = AG, O
 def strip(ax, data, title):
     cols = [("CatBoost", data[0], CAT, "o"), ("1D-CNN", data[1], CNN, "s"),
             ("CatBoost", data[2], CAT, "o"), ("1D-CNN", data[3], CNN, "s"),
-            ("CatBoost vs\n1D-CNN", data[4], BETW, "D")]
+            ("CatBoost–\n1D-CNN", data[4], BETW, "D")]
     rng = np.random.default_rng(1)
     for i, (lab, v, c, m) in enumerate(cols):
         v = np.asarray(v)
@@ -171,7 +171,7 @@ def strip(ax, data, title):
         ax.scatter(i + rng.uniform(-0.16, 0.16, len(v)), v, s=14, marker=m, facecolor=c, edgecolor="white",
                    linewidth=0.5, alpha=0.85, zorder=3)
         ax.text(i, 1.08, f"{np.median(v):.2f}", ha="center", va="bottom", fontsize=8)
-    ax.set_xticks(range(len(cols))); ax.set_xticklabels([c[0] for c in cols], fontsize=8)
+    ax.set_xticks(range(len(cols))); ax.set_xticklabels([c[0] for c in cols], fontsize=7)
     ax.axvline(1.5, color=GRID, lw=0.8); ax.axvline(3.5, color=GRID, lw=0.8)
     for xg, g in [(0.5, "Noise ceiling\n(same model)"), (2.5, "Seed consistency\n(same family)"), (4, "Between\nfamilies")]:
         ax.text(xg, -0.24, g, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=8, fontweight="bold")
@@ -226,9 +226,9 @@ for j, src in enumerate(["LimeSoDa", "OSSL"]):
                        facecolor=c, edgecolor="white", lw=0.4, alpha=0.85, zorder=3)
     ax.axhline(1, color="#555555", lw=0.8, ls="--")
     ax.text(2.42, 0.62, "E = 1: no\nenrichment", fontsize=7, va="center", ha="left", color="#555555")
-    ax.set_yscale("log"); ax.set_ylim(0.2, 8)
+    ax.set_yscale("log"); ax.set_ylim(0.09, 8)
     ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter()); ax.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
-    ax.set_yticks([0.25, 0.5, 1, 2, 4, 8]); ax.set_yticklabels(["0.25", "0.5", "1", "2", "4", "8"])
+    ax.set_yticks([0.125, 0.25, 0.5, 1, 2, 4, 8]); ax.set_yticklabels(["0.125", "0.25", "0.5", "1", "2", "4", "8"])
     ax.set_xticks(range(3)); ax.set_xticklabels(["SOC", "Clay", "pH"]); ax.set_xlim(-0.5, 3.1)
     ax.set_title(f"({'ab'[j]}) {src}", loc="left", fontsize=9.5, fontweight="bold")
     ax.yaxis.grid(True, color=GRID, lw=0.5); ax.set_axisbelow(True)

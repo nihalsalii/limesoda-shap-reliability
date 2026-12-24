@@ -34,6 +34,8 @@ one-dimensional CNN. Every reliability measure is compared with an explicit refe
 | `revision_data.py` | loaders that read the result files of steps 6–11 |
 | `12_revision_statistics.py` | all statistics of the revised manuscript and Supporting Information; writes `results/revision_statistics.txt` and `results/revision_tables/` |
 | `13_revision_figures.py` | Figures 1–5 and Figure S1 of the revised manuscript (`figures/revision/`) |
+| `14_additional_checks.py` | null of the zero-exclusion measure, agreement and enrichment versus accuracy, enrichment by property and domain, shifted reference windows; writes `results/additional_checks.txt` |
+| `15_disjoint_halves.py` | stability of CatBoost explanations between halves without common samples (Supporting Information, Section S3); writes `results/disjoint_halves_shard*.jsonl` |
 | `results/` | per-task results used in the manuscript |
 | `figures/` | figures of the original submission; `figures/revision/` contains those of the revised manuscript |
 
@@ -56,11 +58,12 @@ To recompute the statistics and figures of the revised manuscript from the store
 ```bash
 python 12_revision_statistics.py
 python 13_revision_figures.py
+python 14_additional_checks.py
 ```
 
 To rerun the revision analyses themselves: `python run_revision.py raw` (steps 7 and 8,
 ten repetitions; then `snv` and `sg1`), `python run_revision.py ossl --ossl-dir <path to OSSL
-processed data>` (step 9), `python 10_physical_alignment.py` and, in a separate environment
+processed data>` (step 9), `python 10_physical_alignment.py`, `python 15_disjoint_halves.py 1` and, in a separate environment
 with `pip install tabpfn==10.3.0`, `python run_tabpfn.py` (step 11). These steps take several
 days on a desktop computer and resume automatically if interrupted.
 
